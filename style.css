@@ -1,0 +1,159 @@
+/* --- Configuración General --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0d0b12;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+
+/* --- Contenedor Principal con Efecto de Brillo --- */
+.main-container {
+    background-color: #1e1a2a;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 24px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden; /* Oculta cualquier parte del brillo que se salga */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* El efecto de brillo (glow) */
+.main-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent,
+        rgba(224, 3, 255, 0.5), /* Color del brillo */
+        transparent 30%
+    );
+    animation: rotate 6s linear infinite;
+    z-index: 1;
+}
+
+/* Capa superior para tapar el brillo del centro y crear el borde */
+.main-container::after {
+    content: '';
+    position: absolute;
+    inset: 1px; /* Espesor del borde */
+    background: #1e1a2a; /* Mismo color que el contenedor */
+    border-radius: 24px;
+    z-index: 2;
+}
+
+/* Mueve todo el contenido por encima del brillo */
+header, main, .button-section, footer {
+    position: relative;
+    z-index: 3;
+}
+
+/* Animación para rotar el brillo */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Encabezado --- */
+.support-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.header-icon {
+    font-size: 24px;
+    color: #e003ff;
+}
+.support-header h1 {
+    margin: 10px 0 5px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.support-header p {
+    margin: 0;
+    color: #a09cb0;
+    font-size: 14px;
+}
+.divider {
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 0 0 20px 0;
+}
+
+/* --- Tarjetas de Información --- */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.info-card {
+    background-color: #2c2744;
+    padding: 15px;
+    border-radius: 16px;
+    text-align: center;
+}
+.icon-circle {
+    width: 45px;
+    height: 45px;
+    background-color: #7f36f4;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px auto;
+    font-size: 20px;
+    color: #fff;
+}
+.info-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c0bace;
+}
+.highlight-text {
+    color: #e003ff;
+    font-weight: 600;
+}
+
+/* --- Botones de Acción --- */
+.button-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.action-button {
+    background: linear-gradient(90deg, #8235f5, #a33ff5);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.action-button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(130, 53, 245, 0.5);
+}
+
+/* --- Pie de Página --- */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #a09cb0;
+}
